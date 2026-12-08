@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OpenTV — Free Live TV</title>
+<meta name="description" content="Watch free, publicly available live TV channels from around the world.">
+<meta name="theme-color" content="#0e1116">
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<header>
+  <div class="bars" aria-hidden="true"></div>
+  <div class="bar">
+    <a class="brand" href="#/">OpenTV</a>
+    <input id="q" type="search" placeholder="Search channels or countries" aria-label="Search">
+    <a class="btn" href="#/fav">★</a>
+    <button class="btn" id="theme" aria-label="Toggle theme">◐</button>
+  </div>
+</header>
+<main>
+  <div id="stage">
+    <div id="player">
+      <video id="video" playsinline autoplay></video>
+      <div id="hud"></div><div id="msg"></div>
+      <div id="ui">
+        <div class="top"><button id="min" aria-label="Minimize">⌄</button><b id="title"></b><button id="cl" class="x" aria-label="Close">✕</button></div>
+        <div class="mid"><button id="prev" aria-label="Previous channel">⏮</button><button id="pp" aria-label="Play or pause">⏸</button><button id="nxt" aria-label="Next channel">⏭</button></div>
+        <div class="bot"><button id="mute" aria-label="Mute">🔊</button><span class="sp"></span><button id="pip" aria-label="Picture in picture">⧉</button><button id="lst" aria-label="Channel list">☰</button><button id="fs" aria-label="Fullscreen">⛶</button></div>
+      </div>
+    </div>
+    <aside id="side">
+      <div id="tabs"><button data-tab="all">Channels</button><button data-tab="fav">★ Favorites</button></div>
+      <input id="sq" type="search" placeholder="Filter channels" aria-label="Filter channels">
+      <div id="list"></div>
+    </aside>
+  </div>
+  <section id="view"></section>
+</main>
+</body>
+</html>
